@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李小明的简历</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1f2933;
+      background: #f4f6f8;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    header {
+      background: #2b6cb0;
+      color: #fff;
+      padding: 40px;
+    }
+    header h1 { font-size: 32px; margin-bottom: 6px; }
+    header .title { font-size: 17px; opacity: 0.9; }
+    header .contact { margin-top: 16px; font-size: 14px; opacity: 0.85; }
+    header .contact span { margin-right: 20px; }
+    .content { padding: 36px 40px 44px; }
+    section { margin-bottom: 32px; }
+    section:last-child { margin-bottom: 0; }
+    h2 {
+      font-size: 19px;
+      color: #2b6cb0;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .item { margin-bottom: 20px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .item-head strong { font-size: 16px; }
+    .item-head span { color: #718096; font-size: 14px; }
+    .item p { color: #4a5568; font-size: 14px; margin-top: 6px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      background: #ebf4ff;
+      color: #2b6cb0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .notice {
+      max-width: 760px;
+      margin: 20px auto 0;
+      font-size: 13px;
+      color: #a0aec0;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      header, .content { padding: 28px 22px; }
+      header h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <h1>李明</h1>
+      <div class="title">示例简历 · 请替换成你自己的信息</div>
+      <div class="contact">
+        <span>城市：示例市</span>
+        <span>邮箱：hello@example.com</span>
+      </div>
+    </header>
+    <div class="content">
+      <section>
+        <h2>关于我</h2>
+        <p>这里写一段简短的自我介绍，说明你是谁、擅长什么、正在寻找什么机会。两到三句话即可。</p>
+      </section>
+
+      <section>
+        <h2>技能</h2>
+        <div class="skills">
+          <span class="skill">示例技能一</span>
+          <span class="skill">示例技能二</span>
+          <span class="skill">示例技能三</span>
+          <span class="skill">示例技能四</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>工作经历</h2>
+        <div class="item">
+          <div class="item-head">
+            <strong>职位名称 · 公司名称</strong>
+            <span>2022 — 至今</span>
+          </div>
+          <p>用一两句话说明你在这里做了什么、取得了什么成果。</p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <strong>职位名称 · 公司名称</strong>
+            <span>2019 — 2022</span>
+          </div>
+          <p>再写一段经历。没有工作经历的话，这一节可以换成"项目经历"或"在校经历"。</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>教育背景</h2>
+        <div class="item">
+          <div class="item-head">
+            <strong>学校名称 · 专业</strong>
+            <span>2015 — 2019</span>
+          </div>
+          <p>学历、主修课程或在校期间的亮点，可写可不写。</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="notice">这是一份示例简历 · 改成你自己的内容后，删除这行提示</p>
+</body>
+</html>
