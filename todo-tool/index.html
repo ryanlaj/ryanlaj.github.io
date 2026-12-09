@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的小目标 · 待办清单</title>
+<style>
+/* ============================================================
+   CSS 层：管「长什么样」
+   颜色全集中在 :root 里，改一处，全站跟着变
+   ============================================================ */
+:root {
+  --primary: #2e9e6b;      /* 主色：标题和按钮 */
+  --bg: #f5f6fb;           /* 页面背景 */
+  --card: #ffffff;         /* 卡片背景 */
+  --text: #2b2d42;         /* 正文颜色 */
+  --muted: #8d93ab;        /* 次要文字 */
+  --danger: #e05260;       /* 删除按钮 */
+  --done: #b8bcc9;         /* 已完成文字 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 16px;
+}
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 8px 30px rgba(91, 110, 225, 0.12);
+}
+
+h1 { font-size: 24px; color: var(--primary); margin-bottom: 4px; }
+.subtitle { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+.input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+#taskInput {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #e2e4ee;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+#taskInput:focus { border-color: var(--primary); }
+
+button {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity .2s;
+}
+button:hover { opacity: .85; }
+#addBtn { background: var(--primary); color: #fff; padding: 0 20px; }
+
+.stats { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+ul { list-style: none; }
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f0f1f6;
+}
+li:last-child { border-bottom: none; }
+li input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+li span { flex: 1; font-size: 14px; }
+li.done span { text-decoration: line-through; color: var(--done); }
+.delBtn { background: transparent; color: var(--danger); padding: 4px 8px; font-size: 13px; }
+.empty { text-align: center; color: var(--muted); padding: 32px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HTML 层：管「有什么内容」
+     这里只写页面上有哪些东西，不管好不好看、也不管会不会动
+     ============================================================ -->
+<div class="app">
+  <h1>我的小目标</h1>
+  <p class="subtitle">写下来，一件件完成 · 数据保存在这台设备上</p>
+
+  <div class="input-row">
+    <input id="taskInput" type="text" placeholder="今天要做什么？">
+    <button id="addBtn">添加</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+/* ============================================================
+   JS 层：管「能做什么」
+   添加、勾选、删除、统计、保存——页面的所有动作都在这
+   ============================================================ */
+
+// 从浏览器本地存储读取任务；第一次打开时是空数组 []
+let tasks = JSON.parse(localStorage.getItem('myTasks') || '[]');
+
+// 把当前任务存回浏览器（刷新页面也不会丢）
+function save() {
+  localStorage.setItem('myTasks', JSON.stringify(tasks));
+}
+
+// 把 tasks 数组画成页面上的列表
+function render() {
+  const list = document.getElementById('taskList');
+  const stats = document.getElementById('stats');
+  list.innerHTML = '';
+
+  if (tasks.length === 0) {
+    list.innerHTML = '<li class="empty">还没有任务，先添加一个吧</li>';
+  } else {
+    tasks.forEach((task, index) => {
+      const li = document.createElement('li');
+      if (task.done) li.className = 'done';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = task.done;
+      checkbox.onchange = (e) => {
+        tasks[index].done = e.target.checked;
+        save();
+        render();
+      };
+
+      const span = document.createElement('span');
+      span.textContent = task.text;
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'delBtn';
+      delBtn.textContent = '删除';
+      delBtn.onclick = () => {
+        tasks.splice(index, 1);
+        save();
+        render();
+      };
+
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(delBtn);
+      list.appendChild(li);
+    });
+  }
+
+  const doneCount = tasks.filter(t => t.done).length;
+  stats.textContent = '共 ' + tasks.length + ' 件 · 已完成 ' + doneCount +
+                      ' 件 · 还剩 ' + (tasks.length - doneCount) + ' 件';
+}
+
+// 点「添加」按钮，或按回车，都调用这个函数
+function addTask() {
+  const input = document.getElementById('taskInput');
+  const text = input.value.trim();
+  if (!text) return;
+  tasks.push({ text: text, done: false });
+  input.value = '';
+  save();
+  render();
+}
+
+document.getElementById('addBtn').onclick = addTask;
+document.getElementById('taskInput').onkeydown = (e) => {
+  if (e.key === 'Enter') addTask();
+};
+
+// 页面一打开，先按当前数据画一遍
+render();
+</script>
+
+</body>
+</html>
